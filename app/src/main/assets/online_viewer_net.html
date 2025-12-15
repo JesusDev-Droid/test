@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Onboarding MACH</title>
+    <style>
+        :root {
+            /* Colores Exactos MACH */
+            --primary: #7C4DFF;       
+            --primary-dark: #6200EA;  
+            --accent-cyan: #00E5FF;   
+            --bg-body: #FFFFFF;
+            --bg-card: #F9F9F9;       
+            --bg-light-purple: #F3E5F5;
+            --text-main: #1A1A1A;
+            --text-sec: #757575;
+            --line-color: #E0E0E0;
+            --purple-text: #6200EA;
+        }
+
+        /* Reset & Base */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 140px; /* Espacio para el footer fijo */
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        /* --- IMAGEN HERO (BANNER SUPERIOR) --- */
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- Header --- */
+        .header {
+            padding: 24px 20px 10px;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            color: #000;
+        }
+        .header-arrow {
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        /* --- Tabs Navigation --- */
+        .tabs-container {
+            margin: 10px 20px 24px;
+            background: #F5F5F5; 
+            border-radius: 8px;
+            padding: 4px;
+            display: flex;
+            position: relative;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-sec);
+            text-align: center;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 2;
+        }
+
+        .tab-btn.active {
+            background: var(--bg-body);
+            color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid #EAEAEA;
+        }
+
+        /* --- Contenido de las Pestañas --- */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- TAB 1: CÓMO PEDIRLA --- */
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 20px 20px;
+        }
+        .step-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .time-badge {
+            background-color: #E0F7FA;
+            color: #006064;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .stepper-container {
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .step-item {
+            display: flex;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 30px;
+            bottom: -20px;
+            width: 2px;
+            border-left: 2px dashed #E0E0E0;
+            z-index: 0;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--bg-light-purple);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .step-info h3 {
+            margin: 0 0 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .step-info p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-sec);
+            line-height: 1.4;
+        }
+
+        /* --- TAB 2: COSTOS VS BENEFICIOS --- */
+        .comparison-card {
+            margin: 0 20px;
+            border: 1px solid var(--line-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .card-banner {
+            background: var(--primary-dark);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .table-header {
+            display: flex;
+            border-bottom: 1px solid var(--line-color);
+        }
+        .th {
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+        }
+        .th.left { width: 40%; border-right: 1px solid var(--line-color); }
+        .th.right { width: 60%; background: var(--bg-light-purple); }
+
+        .table-body {
+            display: flex;
+        }
+        .col-left {
+            width: 40%;
+            padding: 20px 12px;
+            border-right: 1px solid var(--line-color);
+            display: flex;
+            flex-direction: column;
+        }
+        .price-large { font-size: 28px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+        .price-sub { font-size: 14px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; line-height: 1.2;}
+        .price-detail { font-size: 11px; color: var(--purple-text); line-height: 1.4; }
+
+        .col-right {
+            width: 60%;
+            padding: 20px 14px;
+            background: var(--bg-light-purple);
+        }
+        .benefit-list { list-style: none; padding: 0; margin: 0; }
+        .benefit-list li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 12px;
+            font-size: 11px;
+            line-height: 1.5;
+            color: #333;
+        }
+        .benefit-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 6px;
+            height: 6px;
+            background: var(--primary-dark);
+            border-radius: 50%;
+        }
+
+        /* --- Tip Box --- */
+        .tip-box {
+            margin: 20px;
+            padding: 14px;
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            background: #FFF;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            cursor: pointer;
+        }
+        .tip-icon { font-size: 18px; margin-top: 2px;}
+        .tip-text { font-size: 12px; color: var(--purple-text); line-height: 1.4; }
+        .tip-text b { font-weight: 700; text-decoration: underline; }
+
+        /* --- FOOTER FIJO --- */
+        .footer-fixed {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #FFF;
+            border-top: 1px solid #EEE;
+            padding: 16px 20px 30px; 
+            z-index: 100;
+        }
+
+        .auth-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: var(--text-sec);
+        }
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #CCC;
+            border-radius: 4px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .checkbox-custom.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        .checkbox-custom.checked::after {
+            content: '✔';
+            color: white;
+            font-size: 12px;
+        }
+        
+        .btn-start {
+            width: 100%;
+            padding: 16px;
+            border-radius: 24px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: #E0E0E0; 
+            color: #9E9E9E;
+        }
+        .btn-start.active {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <img 
+        src="https://placehold.co/600x250/7C4DFF/FFFFFF/png?text=MACHBANK+Banner" 
+        alt="MACH Banner" 
+        class="hero-image"
+    >
+
+    <div class="header">
+        <h1><span class="header-arrow">&gt;</span> Tu Tarjeta de Crédito</h1>
+    </div>
+
+    <div class="tabs-container">
+        <button class="tab-btn" id="btn-tab1" onclick="showTab(1)">Como pedirla</button>
+        <button class="tab-btn active" id="btn-tab2" onclick="showTab(2)">Costos v/s Beneficios</button>
+    </div>
+
+    <div id="tab1" class="tab-content">
+        <div class="step-header">
+            <span class="step-title">¡Fácil y rápido!</span>
+            <span class="time-badge">Demora 9 min. aprox.</span>
+        </div>
+
+        <div class="stepper-container">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-info">
+                    <h3>Completa tus validaciones financieras</h3>
+                    <p>Sólo con tu Clave Única. Es rápido y seguro</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-info">
+                    <h3>Ajusta tu cupo y vencimiento</h3>
+                    <p>Puedes elegir lo que sea entre <b>$500.000</b> y <b>$2.500.000</b></p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-info">
+                    <h3>Firma el contrato y ¡Listo!</h3>
+                    <p>En minutos tienes tu tarjeta de crédito virtual lista para comprar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab2" class="tab-content active">
+        <div class="comparison-card">
+            <div class="card-banner">Una tarjeta que se paga sola 💎</div>
+            
+            <div class="table-header">
+                <div class="th left">Costo</div>
+                <div class="th right">Beneficios</div>
+            </div>
+
+            <div class="table-body">
+                <div class="col-left">
+                    <div class="price-large">$0</div>
+                    <div class="price-sub">de mantención</div>
+                    <div class="price-detail">
+                        los primeros 3 meses y luego aprox. <b>$5.100</b> (0.13 UF), <b>sólo si la usas</b>
+                    </div>
+                </div>
+
+                <div class="col-right">
+                    <ul class="benefit-list">
+                        <li>Te devolvemos hasta <b>$20.000</b> en cashback por tu primera compra física.</li>
+                        <li>Te regalamos hasta <b>$20.000 de cashback</b> por tu primera compra virtual en <b>Shein, Aliexpress, Temu, LATAM...</b></li>
+                        <li>Obtén <b>2% de cashback</b> en todas tus compras hasta el 31 de agosto.</li>
+                        <li>Compra en <b>4 cuotas sin interés</b>.</li>
+                        <li>Ahorra <b>$100 por litro</b> en Copec, <b>30% dcto</b> en Starbucks.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-box" onclick="sendToNative('showModal')">
+            <div class="tip-icon">💡</div>
+            <div class="tip-text">
+                Al recibir tu primer cashback ya se cubren casi 4 meses de mantención. <b>Revisa aquí cómo funciona.</b>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-fixed">
+        <div class="auth-check" onclick="toggleCheckbox()">
+            <div class="checkbox-custom" id="chkAuth"></div>
+            <span>Autorizo a utilizar <b style="color:var(--primary)">mis datos</b></span>
+        </div>
+        <button class="btn-start" id="btnStart" onclick="sendToNative('continue')">Comencemos</button>
+    </div>
+
+    <script>
+        // --- Lógica de UI ---
+        function showTab(tabIndex) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('btn-tab' + tabIndex).classList.add('active');
+            document.getElementById('tab' + tabIndex).classList.add('active');
+        }
+
+        let isChecked = false;
+        function toggleCheckbox() {
+            isChecked = !isChecked;
+            const chk = document.getElementById('chkAuth');
+            const btn = document.getElementById('btnStart');
+
+            if(isChecked) {
+                chk.classList.add('checked');
+                btn.classList.add('active');
+            } else {
+                chk.classList.remove('checked');
+                btn.classList.remove('active');
+            }
+        }
+
+        // --- Puente Nativo ---
+        function sendToNative(action) {
+            if (action === 'continue' && !isChecked) return;
+            try {
+                if (window.Android && window.Android.onAction) {
+                    window.Android.onAction(action);
+                } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.onAction) {
+                    window.webkit.messageHandlers.onAction.postMessage(action);
+                } else {
+                    console.log("Simulación: " + action);
+                }
+            } catch(e) { console.error(e); }
+        }
+    </script>
+</body>
+</html>
